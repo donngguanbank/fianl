@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结果</title><style>
+body{font-family:"Microsoft YaHei",sans-serif;color:#555;margin:0;padding:25px 45px}.title{text-align:center;font-size:32px;font-weight:600;margin:35px 0 50px}
+.item{font-size:16px;font-weight:400;line-height:1.7;padding:12px 0;border-bottom:1px solid #ddd}
+.required{color:red;margin-right:8px}.green{color:#18a84a}
+.desc{font-size:14px;line-height:1.8;margin-top:25px}
+
+
+.title{font-size:var(--result-title-size);font-weight:var(--result-title-weight);transform:scale(var(--result-title-scale)) rotate(var(--result-title-rotate));}
+.item{font-size:var(--result-item-size);font-weight:var(--result-item-weight);transform:scale(var(--result-item-scale)) rotate(var(--result-item-rotate));transform-origin:left center;}
+.desc{font-size:var(--result-desc-size);font-weight:var(--result-desc-weight);transform:scale(var(--result-desc-scale)) rotate(var(--result-desc-rotate));transform-origin:left center;}
+body{transform:scale(var(--result-all-scale)) rotate(var(--result-all-rotate));transform-origin:top center;}
+
+</style></head><body><div class="title" id="title"></div><div id="app"></div><script src="config.js"></script><script src="result-style-config.js"></script><script>
+document.documentElement.style.setProperty("--result-title-size",ResultStyle.title.size);
+document.documentElement.style.setProperty("--result-title-weight",ResultStyle.title.weight);
+document.documentElement.style.setProperty("--result-item-size",ResultStyle.item.size);
+document.documentElement.style.setProperty("--result-item-weight",ResultStyle.item.weight);
+document.documentElement.style.setProperty("--result-item-scale",ResultStyle.item.scale);
+document.documentElement.style.setProperty("--result-item-rotate",ResultStyle.item.rotate);
+document.documentElement.style.setProperty("--result-desc-size",ResultStyle.desc.size);
+document.documentElement.style.setProperty("--result-desc-weight",ResultStyle.desc.weight);
+document.documentElement.style.setProperty("--result-desc-scale",ResultStyle.desc.scale);
+document.documentElement.style.setProperty("--result-desc-rotate",ResultStyle.desc.rotate);
+document.documentElement.style.setProperty("--result-all-scale",ResultStyle.all.scale);
+document.documentElement.style.setProperty("--result-all-rotate",ResultStyle.all.rotate);
+document.documentElement.style.setProperty("--result-title-scale",ResultStyle.title.scale);
+document.documentElement.style.setProperty("--result-title-size",config.样式控制.结果标题大小);
+document.documentElement.style.setProperty("--result-title-scale",config.样式控制.结果标题比例);
+document.documentElement.style.setProperty("--result-title-rotate",config.样式控制.结果标题方向);
+document.documentElement.style.setProperty("--result-item-size",config.样式控制.内容文字大小);
+document.documentElement.style.setProperty("--result-item-scale",config.样式控制.内容文字比例);
+document.documentElement.style.setProperty("--result-item-rotate",config.样式控制.内容文字方向);
+document.documentElement.style.setProperty("--result-text-scale",ResultStyle.item.scale);
+document.documentElement.style.setProperty("--result-text-rotate",ResultStyle.item.rotate);
+</script><script src="data.js"></script><script>
+title.innerHTML=config.结果标题;let code=new URLSearchParams(location.search).get('code');let d=baohanData[code]||{};let html='';for(let k in d){html+=`<div class="item"><span class="required">*</span>${k}：${k==='保函状态'?'<span class="green">'+d[k]+'</span>':d[k]}</div>`;}html+='<div class="desc"><h3>业务说明：</h3>';config.业务说明.forEach(x=>html+='<p>'+x+'</p>');html+='</div>';app.innerHTML=html;
+</script></body></html>

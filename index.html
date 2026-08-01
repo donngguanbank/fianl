@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>保函信息查验</title>
+<style>
+body{margin:0;font-family:"Microsoft YaHei",sans-serif;color:#555;background:#fff}.container{max-width:760px;margin:auto;padding:var(--top) var(--side)}.logo img{width:210px}.title{text-align:center;font-size:32px;font-weight:600;margin:40px 0 var(--title-gap);white-space:nowrap}.row{display:flex;align-items:center;margin:var(--row-gap) 0}.label{width:150px;font-size:16px}.star{color:red}select,input{box-sizing:border-box;flex:1;height:48px;border:1px solid #ccc;border-radius:4px;padding:0 12px;font-size:16px;color:#666}button{display:block;margin:80px auto;width:240px;height:50px;border:0;border-radius:5px;background:#2f88e8;color:white;font-size:18px}
+
+/* 动态文字控制 */
+.title{font-size:var(--home-title-size);font-weight:var(--home-title-weight);transform:scale(var(--home-title-scale)) rotate(var(--home-title-rotate));}
+.label,input,select,button{
+transform:scale(var(--content-scale)) rotate(var(--content-rotate));
+}
+.label{font-size:var(--content-size);}
+input,select{font-size:var(--content-size);}
+button{font-size:var(--content-size);}
+</style></head><body><div class="container"><div class="logo"><img id="logo"></div><div class="title" id="title"></div><div class="row"><div class="label"><span class="star">*</span>保函类型：</div><select id="type"></select></div><div class="row"><div class="label"><span class="star">*</span>保函编号：</div><input id="code"></div><button id="btn"></button></div>
+<script src="config.js"></script><script>
+document.documentElement.style.setProperty("--home-title-size",config.样式控制.首页标题.大小);
+document.documentElement.style.setProperty("--home-title-weight",config.样式控制.首页标题.粗细);
+document.documentElement.style.setProperty("--side",config.样式控制.页面布局.左右内边距);
+document.documentElement.style.setProperty("--top",config.样式控制.页面布局.顶部距离);
+document.documentElement.style.setProperty("--title-gap",config.样式控制.页面布局.标题下间距);
+document.documentElement.style.setProperty("--row-gap",config.样式控制.页面布局.每行间距);
+document.documentElement.style.setProperty("--home-title-scale",config.样式控制.首页标题比例);
+document.documentElement.style.setProperty("--home-title-rotate",config.样式控制.首页标题.方向);
+document.documentElement.style.setProperty("--content-scale",config.样式控制.首页标题.比例);
+document.documentElement.style.setProperty("--content-rotate","0deg");
+</script><script src="data.js"></script><script>
+logo.src=config.logo;title.innerHTML=config.页面标题;code.placeholder=config.输入提示;btn.innerHTML=config.按钮文字;type.innerHTML=`<option value="">${config.默认选项}</option>`;config.保函类型.forEach(x=>type.innerHTML+=`<option>${x}</option>`);
+btn.onclick=function(){let c=code.value.trim();if(type.value==="履约保函"&&baohanData[c]){location.href="result.html?code="+c}else{alert("不存在该保函编号，请确认后再输入")}};
+</script></body></html>
